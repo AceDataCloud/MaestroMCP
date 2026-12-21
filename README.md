@@ -3,7 +3,7 @@
 [![Maestro MCP Server remote MCP on Glama](https://glama.ai/mcp/connectors/io.github.AceDataCloud/mcp-maestro/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.AceDataCloud/mcp-maestro)
 
 [![Maestro MCP Server MCP on Glama](https://glama.ai/mcp/servers/AceDataCloud/MaestroMCP/badges/score.svg)](https://glama.ai/mcp/servers/AceDataCloud/MaestroMCP)
-[![Emerging in Awesome AI Agents](https://img.shields.io/badge/Emerging_in-Awesome_AI_Agents-0969da)](https://github.com/NipunaRanasinghe/awesome-ai-agents/blob/main/EMERGING.md)
+[![Emerging in Awesome AI Agents](https://img.shields.io/badge/Emerging_in-Awesome_AI_Agents-0969da)](https://nipunaranasinghe.github.io/awesome-ai-agents/#emerging?q=Maestro%20MCP)
 
 <!-- mcp-name: io.github.AceDataCloud/mcp-maestro -->
 
