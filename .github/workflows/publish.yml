@@ -10,6 +10,7 @@ on:
 
 jobs:
   build:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[hosted-only]')
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -36,6 +37,7 @@ jobs:
           path: dist/
 
   publish-pypi:
+    if: needs.build.result == 'success'
     needs: build
     runs-on: ubuntu-latest
     environment:
@@ -53,7 +55,7 @@ jobs:
         run: pip install "twine>=5.0,<6.1" && twine check dist/* && twine upload dist/*
 
   create-release:
-    if: github.event_name == 'push'
+    if: needs.build.result == 'success' && (github.event_name == 'push')
     needs: [build, publish-pypi]
     runs-on: ubuntu-latest
     permissions:
@@ -69,6 +71,7 @@ jobs:
         run: gh release create "v${{ needs.build.outputs.version }}" dist/* --repo "${{ github.repository }}" --generate-notes
 
   publish-registry:
+    if: needs.build.result == 'success'
     needs: [build, publish-pypi]
     runs-on: ubuntu-latest
     permissions:
